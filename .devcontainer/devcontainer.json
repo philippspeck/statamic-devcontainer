@@ -1,0 +1,56 @@
+{
+  "name": "Statamic Laravel 13 Development",
+  "dockerFile": "Dockerfile",
+  "context": "..",
+  "remoteUser": "user",
+  "forwardPorts": [8000, 5173],
+  "portsAttributes": {
+    "8000": {
+      "label": "Laravel Dev Server",
+      "onAutoForward": "notify"
+    },
+    "5173": {
+      "label": "Vite Dev Server",
+      "onAutoForward": "notify"
+    }
+  },
+  "postCreateCommand": "sudo chown -R user:user /workspaces 2>/dev/null || true; [ -f composer.json ] && composer install || true; [ -f package.json ] && npm install || true",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "bmewburn.vscode-intelephense-client",
+        "felixbecker.php-debug",
+        "felixbecker.php-intellisense",
+        "onecentlin.laravel-blade",
+        "onecentlin.laravel-extension-pack",
+        "onecentlin.laravel-goto-controller",
+        "onecentlin.laravel-snippets",
+        "editorconfig.editorconfig",
+        "ms-vscode.makefile-tools",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode"
+      ],
+      "settings": {
+        "php.validate.executablePath": "/usr/bin/php",
+        "php.suggest.basic": false,
+        "php.linting.run": "onSave",
+        "[php]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode",
+          "editor.formatOnSave": false
+        },
+        "[blade]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode",
+          "editor.formatOnSave": false
+        }
+      }
+    }
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "mounts": [
+    "source=${localEnv:HOME}${localEnv:USERPROFILE}/.ssh,target=/home/user/.ssh,type=bind,consistency=cached",
+    "source=${localEnv:HOME}${localEnv:USERPROFILE}/.gitconfig,target=/home/user/.gitconfig,type=bind,consistency=cached"
+  ]
+}
